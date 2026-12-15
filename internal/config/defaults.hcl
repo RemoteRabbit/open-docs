@@ -168,3 +168,7 @@ schema_findings {
   message = true
   position = true
 }
+
+cross_references {
+  render = true
+}

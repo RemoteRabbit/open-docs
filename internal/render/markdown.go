@@ -72,6 +72,7 @@ func Markdown(m *model.Module, outputFile string, cfg *config.Config, version st
 	renderChecks(&b, cfg.Checks, m.Checks, pos)
 	renderSchemaFindings(&b, cfg.Schema, m, pos)
 	renderDiagnostics(&b, cfg.Diagnostics, m.Diagnostics, pos)
+	renderCrossReferences(&b, cfg.CrossReferences, m, pos)
 
 	// Each section ends with a blank line; end the document with exactly one
 	// newline so the file is stable under end-of-file fixers.

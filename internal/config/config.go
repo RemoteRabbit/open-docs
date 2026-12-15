@@ -32,22 +32,23 @@ const (
 // empty or absent file is valid; anything it leaves unset keeps the value
 // from defaults.hcl.
 type Config struct {
-	Main        *MainConfig        `hcl:"main,block"`
-	Required    *RequiredConfig    `hcl:"required,block"`
-	Providers   *ProvidersConfig   `hcl:"providers,block"`
-	Variables   *VariablesConfig   `hcl:"variables,block"`
-	Outputs     *OutputsConfig     `hcl:"outputs,block"`
-	Locals      *LocalsConfig      `hcl:"locals,block"`
-	Resources   *ResourcesConfig   `hcl:"resources,block"`
-	Data        *ResourcesConfig   `hcl:"data,block"`
-	Ephemeral   *ResourcesConfig   `hcl:"ephemeral,block"`
-	Modules     *ModulesConfig     `hcl:"modules,block"`
-	Diagnostics *DiagnosticsConfig `hcl:"diagnostics,block"`
-	Moved       *MovedConfig       `hcl:"moved,block"`
-	Imports     *ImportsConfig     `hcl:"imports,block"`
-	Removed     *RemovedConfig     `hcl:"removed,block"`
-	Checks      *ChecksConfig      `hcl:"checks,block"`
-	Schema      *SchemaConfig      `hcl:"schema_findings,block"`
+	Main            *MainConfig            `hcl:"main,block"`
+	Required        *RequiredConfig        `hcl:"required,block"`
+	Providers       *ProvidersConfig       `hcl:"providers,block"`
+	Variables       *VariablesConfig       `hcl:"variables,block"`
+	Outputs         *OutputsConfig         `hcl:"outputs,block"`
+	Locals          *LocalsConfig          `hcl:"locals,block"`
+	Resources       *ResourcesConfig       `hcl:"resources,block"`
+	Data            *ResourcesConfig       `hcl:"data,block"`
+	Ephemeral       *ResourcesConfig       `hcl:"ephemeral,block"`
+	Modules         *ModulesConfig         `hcl:"modules,block"`
+	Diagnostics     *DiagnosticsConfig     `hcl:"diagnostics,block"`
+	Moved           *MovedConfig           `hcl:"moved,block"`
+	Imports         *ImportsConfig         `hcl:"imports,block"`
+	Removed         *RemovedConfig         `hcl:"removed,block"`
+	Checks          *ChecksConfig          `hcl:"checks,block"`
+	Schema          *SchemaConfig          `hcl:"schema_findings,block"`
+	CrossReferences *CrossReferencesConfig `hcl:"cross_references,block"`
 }
 
 type MainConfig struct {
@@ -188,6 +189,12 @@ type SchemaConfig struct {
 	Position  bool `hcl:"position,optional"`
 }
 
+// CrossReferencesConfig controls the "used by" table that lists, for every
+// declaration, the resources and module inputs that reference it.
+type CrossReferencesConfig struct {
+	Render bool `hcl:"render,optional"`
+}
+
 //go:embed defaults.hcl
 var defaultsHCL []byte
 
@@ -242,21 +249,22 @@ func Load(path string) (*Config, error) {
 // or "schema_findings", as the -show and -hide flags do.
 func (c *Config) SetRender(section string, render bool) error {
 	switches := map[string]*bool{
-		"required":        &c.Required.Render,
-		"providers":       &c.Providers.Render,
-		"variables":       &c.Variables.Render,
-		"outputs":         &c.Outputs.Render,
-		"locals":          &c.Locals.Render,
-		"resources":       &c.Resources.Render,
-		"data":            &c.Data.Render,
-		"ephemeral":       &c.Ephemeral.Render,
-		"modules":         &c.Modules.Render,
-		"diagnostics":     &c.Diagnostics.Render,
-		"moved":           &c.Moved.Render,
-		"imports":         &c.Imports.Render,
-		"removed":         &c.Removed.Render,
-		"checks":          &c.Checks.Render,
-		"schema_findings": &c.Schema.Render,
+		"required":         &c.Required.Render,
+		"providers":        &c.Providers.Render,
+		"variables":        &c.Variables.Render,
+		"outputs":          &c.Outputs.Render,
+		"locals":           &c.Locals.Render,
+		"resources":        &c.Resources.Render,
+		"data":             &c.Data.Render,
+		"ephemeral":        &c.Ephemeral.Render,
+		"modules":          &c.Modules.Render,
+		"diagnostics":      &c.Diagnostics.Render,
+		"moved":            &c.Moved.Render,
+		"imports":          &c.Imports.Render,
+		"removed":          &c.Removed.Render,
+		"checks":           &c.Checks.Render,
+		"schema_findings":  &c.Schema.Render,
+		"cross_references": &c.CrossReferences.Render,
 	}
 	sw, ok := switches[section]
 	if !ok {

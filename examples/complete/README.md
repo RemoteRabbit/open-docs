@@ -204,3 +204,41 @@ This documentation was generated with [open-docs dev](https://github.com/RemoteR
 | `health_endpoint` | `http.probe` | 2 | [`./blocks.tf`](./blocks.tf#L72) |
 | `inputs_sane` | - | 1 | [`./blocks.tf`](./blocks.tf#L89) |
 | `three_assertions` | - | 3 | [`./blocks.tf`](./blocks.tf#L96) |
+
+## Cross-References
+
+| Referenced | Referenced By |
+|------------|---------------|
+| `aws_s3_bucket.replica` | `output.many_references` |
+| `local.literal_list` | `output.no_description` |
+| `local.literal_number` | `local.interpolated` |
+| `local.literal_number` | `output.comment_only` |
+| `local.literal_string` | `local.many_refs` |
+| `local.literal_string` | `module.dynamic_source` |
+| `local.primary` | `output.with_precondition` |
+| `local.regions_list` | `local.primary` |
+| `null_resource.empty` | `output.simple_ref` |
+| `null_resource.from_json` | `output.json_output` |
+| `random_password.db` | `output.sensitive_value` |
+| `random_pet.names` | `aws_s3_bucket.kitchen_sink` |
+| `random_pet.names` | `local.splat` |
+| `random_pet.names` | `local_file.rendered` |
+| `random_pet.names` | `output.splat` |
+| `random_string.per_key` | `output.for_expression` |
+| `var.bool_true` | `local.conditional` |
+| `var.bool_true` | `module.child` |
+| `var.bool_true` | `output.conditional` |
+| `var.bool_true` | `terraform_data.replacement` |
+| `var.json_variable` | `local.json_local` |
+| `var.list_of_strings` | `local.for_list` |
+| `var.list_of_strings` | `local.function_chain` |
+| `var.map_of_numbers` | `local.for_map` |
+| `var.map_of_objects` | `module.child` |
+| `var.number_default` | `module.child` |
+| `var.regions` | `local.regions_list` |
+| `var.simple_object` | `aws_security_group.nested` |
+| `var.string_default` | `local.from_var` |
+| `var.string_default` | `module.child` |
+| `var.string_default` | `module.dynamic_source` |
+| `var.string_default` | `random_pet.names` |
+| `var.string_default` | `terraform_data.replacement` |
