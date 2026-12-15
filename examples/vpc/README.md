@@ -146,3 +146,84 @@ This documentation was generated with [open-docs dev](https://github.com/RemoteR
 |------|-----------------|----------|
 | `aws_default_security_group.this` | ✗ | [`./refactor.tf`](./refactor.tf#L32) |
 | `aws_vpn_connection.legacy` | - | [`./refactor.tf`](./refactor.tf#L40) |
+
+## Cross-References
+
+| Referenced | Referenced By |
+|------------|---------------|
+| `aws_cloudwatch_log_group.flow_logs` | `aws_iam_policy_document.flow_logs_publish` |
+| `aws_cloudwatch_log_group.flow_logs` | `local.flow_log_destination_arn` |
+| `aws_db_subnet_group.database` | `output.database_subnet_group_name` |
+| `aws_eip.nat` | `aws_nat_gateway.this` |
+| `aws_flow_log.this` | `output.flow_log_id` |
+| `aws_iam_role.flow_logs` | `aws_flow_log.this` |
+| `aws_iam_role.flow_logs` | `aws_iam_role_policy.flow_logs` |
+| `aws_internet_gateway.this` | `aws_route.public_internet` |
+| `aws_nat_gateway.this` | `output.nat_gateway_ids` |
+| `aws_nat_gateway.this` | `output.nat_public_ips` |
+| `aws_route_table.private` | `aws_route_table_association.private` |
+| `aws_route_table.private` | `output.route_table_ids` |
+| `aws_route_table.public` | `aws_route.public_internet` |
+| `aws_route_table.public` | `aws_route_table_association.public` |
+| `aws_subnet.database` | `aws_db_subnet_group.database` |
+| `aws_subnet.database` | `output.database_subnet_ids` |
+| `aws_subnet.private` | `module.endpoints` |
+| `aws_subnet.private` | `output.private_subnet_ids` |
+| `aws_subnet.public` | `aws_nat_gateway.this` |
+| `aws_subnet.public` | `output.public_subnet_ids` |
+| `aws_vpc.this` | `aws_flow_log.this` |
+| `aws_vpc.this` | `aws_internet_gateway.this` |
+| `aws_vpc.this` | `aws_route_table.private` |
+| `aws_vpc.this` | `aws_route_table.public` |
+| `aws_vpc.this` | `aws_subnet.database` |
+| `aws_vpc.this` | `aws_subnet.private` |
+| `aws_vpc.this` | `aws_subnet.public` |
+| `aws_vpc.this` | `aws_vpc_ipv4_cidr_block_association.secondary` |
+| `aws_vpc.this` | `aws_vpn_gateway.this` |
+| `aws_vpc.this` | `module.endpoints` |
+| `aws_vpc.this` | `output.vpc_arn` |
+| `aws_vpc.this` | `output.vpc_cidr_block` |
+| `aws_vpc.this` | `output.vpc_id` |
+| `aws_vpc.this` | `random_id.vpn_suffix` |
+| `aws_vpc_ipv4_cidr_block_association.secondary` | `output.all_cidr_blocks` |
+| `local.azs` | `aws_route_table.private` |
+| `local.azs` | `aws_subnet.database` |
+| `local.azs` | `aws_subnet.database` |
+| `local.azs` | `local.nat_gateway_count` |
+| `local.azs` | `local.private_subnets` |
+| `local.azs` | `local.public_subnets` |
+| `local.azs` | `output.azs` |
+| `local.flow_log_destination_arn` | `aws_flow_log.this` |
+| `local.name_prefix` | `aws_cloudwatch_log_group.flow_logs` |
+| `local.name_prefix` | `aws_db_subnet_group.database` |
+| `local.name_prefix` | `aws_eip.nat` |
+| `local.name_prefix` | `aws_iam_role.flow_logs` |
+| `local.name_prefix` | `aws_internet_gateway.this` |
+| `local.name_prefix` | `aws_nat_gateway.this` |
+| `local.name_prefix` | `aws_route_table.private` |
+| `local.name_prefix` | `aws_route_table.public` |
+| `local.name_prefix` | `aws_subnet.private` |
+| `local.name_prefix` | `aws_subnet.public` |
+| `local.name_prefix` | `aws_vpc.this` |
+| `local.name_prefix` | `module.endpoints` |
+| `local.name_prefix` | `module.flow_log_bucket` |
+| `local.nat_gateway_count` | `aws_route_table.private` |
+| `local.tags` | `module.endpoints` |
+| `var.azs` | `local.azs` |
+| `var.cidr_block` | `aws_vpc.this` |
+| `var.database_subnets` | `aws_subnet.database` |
+| `var.database_subnets` | `local.create_database_subnets` |
+| `var.enable_dns_hostnames` | `aws_vpc.this` |
+| `var.enable_dns_support` | `aws_vpc.this` |
+| `var.environment` | `local.name_prefix` |
+| `var.environment` | `local.tags` |
+| `var.environment` | `module.subnet_labels` |
+| `var.flow_logs` | `aws_cloudwatch_log_group.flow_logs` |
+| `var.flow_logs` | `aws_flow_log.this` |
+| `var.flow_logs` | `aws_flow_log.this` |
+| `var.flow_logs` | `module.flow_log_bucket` |
+| `var.flow_logs` | `module.flow_log_bucket` |
+| `var.name` | `module.subnet_labels` |
+| `var.nat_gateway_config` | `aws_nat_gateway.this` |
+| `var.vpn_preshared_key` | `local.create_vpn` |
+| `var.vpn_preshared_key` | `output.vpn_preshared_key` |

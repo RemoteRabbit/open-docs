@@ -119,8 +119,10 @@ them into output:
       at a git ref) with remote detection and a config override are planned.*
 - [ ] **Inline Mermaid graph**: module dependency and resource-relationship
       diagrams.
-- [ ] **Cross-references** ("used by"): drive from expression references
-      (e.g. which outputs/resources consume `var.x`).
+- [x] **Cross-references** ("used by"): drive from expression references
+      (e.g. which outputs/resources consume `var.x`). Rendered as an opt-in
+      `cross_references` section (off by default); enable it in `.open-docs.hcl`
+      or with `-show cross_references`.
 - [~] **Lint/quality**: unused variables, unreferenced outputs, undocumented
       inputs/outputs, doc-completeness score.
 
