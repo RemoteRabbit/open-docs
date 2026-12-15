@@ -2,10 +2,25 @@ package render
 
 import (
 	"path/filepath"
+	"strings"
 	"testing"
 
+	"github.com/remoterabbit/open-docs/internal/config"
 	"github.com/remoterabbit/open-inspector/pkg/model"
 )
+
+func TestDiagnosticsRowStaysOneTableRow(t *testing.T) {
+	var b strings.Builder
+	renderDiagnostics(&b, config.Default().Diagnostics, []model.Diagnostic{{
+		Summary: "Unsupported operator",
+		Detail:  "Bitwise operators are not supported.\nDid you mean boolean OR (\"||\")?",
+	}}, func(model.Position) string { return "" })
+
+	want := `| Unsupported operator | Bitwise operators are not supported. Did you mean boolean OR ("\|\|")? | - | - |`
+	if !strings.Contains(b.String(), want+"\n") {
+		t.Fatalf("diagnostics table:\n%s\nwant row:\n%s", b.String(), want)
+	}
+}
 
 func TestPositionLinksRelativeToOutputDocument(t *testing.T) {
 	repo := t.TempDir()

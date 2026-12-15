@@ -1,6 +1,26 @@
 # Builds, archives, and checksums use GoReleaser's defaults.
 version: 2
 
+# Keyless cosign signature of the checksum file, which covers every archive.
+# Verify with:
+#   cosign verify-blob --bundle open-docs_<version>_checksums.txt.sigstore.json \
+#     --certificate-identity-regexp '^https://github.com/RemoteRabbit/open-docs/' \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+#     open-docs_<version>_checksums.txt
+signs:
+  - cmd: cosign
+    signature: "${artifact}.sigstore.json"
+    args:
+      - sign-blob
+      - "--bundle=${signature}"
+      - "${artifact}"
+      - "--yes"
+    artifacts: checksum
+
+# One SPDX SBOM per archive, generated with syft.
+sboms:
+  - artifacts: archive
+
 release:
   # Release candidates (v1.2.0-rc.1) are tagged by release-please.yml; mark them
   # as pre-releases on GitHub.

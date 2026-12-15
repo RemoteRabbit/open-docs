@@ -11,8 +11,8 @@ what you want to change.
 
 ```hcl
 main {
-  docsfile = "README.md" # relative to the module directory
-  mode     = "inject"    # "stdout" (default) | "replace" | "inject"
+  docsfile = "README.md" # relative to the module directory (default: README.md)
+  mode     = "inject"    # "stdout" | "replace" | "inject"
   header   = false       # omit the module title line (default: true)
   verbose  = true        # add line:column:byte ranges to positions (default: false)
   version  = false       # omit the "generated with open-docs" line (default: true)
@@ -21,9 +21,12 @@ main {
 
 | Mode      | Behavior                                                                  |
 |-----------|---------------------------------------------------------------------------|
-| `stdout`  | Print the docs. The default.                                              |
-| `replace` | Overwrite `docsfile` with the docs.                                       |
+| `stdout`  | Print the docs. The default when `docsfile` is not set.                   |
+| `replace` | Overwrite `docsfile` with the docs. The default when `docsfile` is set.   |
 | `inject`  | Replace the text between `<!-- BEGIN_OPEN_DOC -->` and `<!-- END_OPEN_DOC -->` in `docsfile`, adding the region if it is missing. |
+
+Setting a `mode` without a `docsfile` writes to `README.md` in the module
+directory.
 
 The `-m <mode>` flag sets the mode from the command line, and `-o <file>` sets
 the output file. Both take precedence over the config file. `-o` alone is a

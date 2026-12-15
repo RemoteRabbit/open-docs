@@ -10,7 +10,7 @@ structured types).
 
 **Documentation and example gallery:** <https://remoterabbit.github.io/open-docs/>
 
-[![CI](https://img.shields.io/badge/CI-555555)](https://github.com/RemoteRabbit/open-docs/actions/workflows/ci.yml)
+[![CI](https://github.com/RemoteRabbit/open-docs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RemoteRabbit/open-docs/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/RemoteRabbit/open-docs)](https://github.com/RemoteRabbit/open-docs/releases/latest)
 ![Latest RC](https://img.shields.io/github/v/tag/remoterabbit/open-docs?include_prereleases&sort=semver&label=Latest%20RC)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/RemoteRabbit/open-docs/main)](./go.mod)
@@ -216,8 +216,8 @@ from the module directory up to the repository root.
 
 ```hcl
 main {
-  docsfile = "README.md" # relative to the module directory
-  mode     = "inject"    # "stdout" (default) | "replace" | "inject"
+  docsfile = "README.md" # relative to the module directory (default: README.md)
+  mode     = "inject"    # "stdout" | "replace" | "inject"; default: replace when docsfile is set, else stdout
   header   = false       # omit the module title line (default: true)
   verbose  = true        # add line:column:byte ranges to positions (default: false)
   version  = false       # omit the "generated with open-docs" line (default: true)
