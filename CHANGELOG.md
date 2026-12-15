@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0](https://github.com/RemoteRabbit/open-docs/compare/v0.7.0...v0.8.0) (2026-12-15)
+
+
+### Features
+
+* add a new section for cross ref. values ([#52](https://github.com/RemoteRabbit/open-docs/issues/52)) ([74f8a43](https://github.com/RemoteRabbit/open-docs/commit/74f8a439c0503125c4d826192439de690e3efc0d))
+
+
+### Bug Fixes
+
+* issue with uncaught pipe ([#50](https://github.com/RemoteRabbit/open-docs/issues/50)) ([d63864d](https://github.com/RemoteRabbit/open-docs/commit/d63864d081727df19879ab1d14d5cb648932b207))
+
 ## [0.7.0](https://github.com/RemoteRabbit/open-docs/compare/v0.6.0...v0.7.0) (2026-11-25)
 
 
