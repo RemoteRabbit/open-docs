@@ -1,8 +1,9 @@
 # Built-in defaults for open-docs. A user's .open-docs.hcl is decoded on top
 # of these values, so any attribute set there overrides the one here.
 main {
-  docsfile = "README.md" # the markdown file to update
-  mode     = "stdout"    # must be `stdout`, `replace`, or `inject`
+  # docsfile and mode are unset so open-docs can tell whether the user chose
+  # them: a docsfile alone means replace mode, a mode alone writes README.md,
+  # and neither prints to stdout.
   header   = true        # render the `# Module` title line
   verbose = false        # include byte and column locations in position renders
   version = true         # include the open-docs version header in markdown render

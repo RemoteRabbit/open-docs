@@ -18,7 +18,8 @@
 //	-version        Print the open-docs version and exit.
 //
 // Output goes to stdout by default. Set the destination and mode in
-// .open-docs.hcl with main { docsfile, mode }. The -m and -o flags take
+// .open-docs.hcl with main { docsfile, mode }; a docsfile without a mode
+// means replace mode. The -m and -o flags take
 // precedence over config; -o alone is a shortcut for replace mode to the given
 // file.
 package main
@@ -121,8 +122,8 @@ func run(dir string, f flags) error {
 		return fmt.Errorf("-hide: %w", err)
 	}
 	file, mode := resolveOutput(cfg, dir, f.mode, f.out)
-	if f.check && (mode == config.ModeStdout || file == "") {
-		return fmt.Errorf("-check needs replace or inject mode and a docs file")
+	if f.check && mode == config.ModeStdout {
+		return fmt.Errorf("-check needs replace or inject mode")
 	}
 
 	var opts []inspector.Option
@@ -192,26 +193,27 @@ func loadConfig(dir, configFlag string) (*config.Config, error) {
 	return config.Load(path)
 }
 
-// resolveOutput merges config output settings with the -m and -o flags. The
-// flags, when set, win: -o sets the file (relative to the working directory)
-// and forces replace mode unless -m picks another mode. Config file paths
-// resolve relative to the module directory.
+// resolveOutput merges config output settings with the -m and -o flags. With
+// no mode set, a docsfile means replace mode and no docsfile means stdout; the
+// docsfile defaults to README.md and resolves relative to the module
+// directory. The flags, when set, win: -o sets the file (relative to the
+// working directory) and forces replace mode unless -m picks another mode.
 func resolveOutput(cfg *config.Config, dir, modeFlag, outFlag string) (file, mode string) {
-	mode = config.ModeStdout
-	if cfg.Main != nil && cfg.Main.DocsFile != "" {
-		file = cfg.Main.DocsFile
-		if !filepath.IsAbs(file) {
-			file = filepath.Join(dir, file)
-		}
-
-		mode = cfg.Main.Mode
-		if mode == "" {
+	file, mode = cfg.Main.DocsFile, cfg.Main.Mode
+	if mode == "" {
+		mode = config.ModeStdout
+		if file != "" {
 			mode = config.ModeReplace
 		}
 	}
+	if file == "" {
+		file = "README.md"
+	}
+	if !filepath.IsAbs(file) {
+		file = filepath.Join(dir, file)
+	}
 	if outFlag != "" {
-		file = outFlag
-		mode = config.ModeReplace
+		file, mode = outFlag, config.ModeReplace
 	}
 	if modeFlag != "" {
 		mode = modeFlag

@@ -51,8 +51,9 @@ func TestLoadOverridesDefaults(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// mode comes from the user's file; docsfile and header fall back to defaults.hcl.
-	want := MainConfig{DocsFile: "README.md", Mode: ModeInject, Header: true, Version: true}
+	// mode comes from the user's file; header and version fall back to
+	// defaults.hcl, and docsfile stays unset.
+	want := MainConfig{Mode: ModeInject, Header: true, Version: true}
 	if cfg.Main == nil || *cfg.Main != want {
 		t.Fatalf("Main = %+v, want %+v", cfg.Main, want)
 	}

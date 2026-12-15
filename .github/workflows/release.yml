@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: stable
+          go-version-file: go.mod
           cache: false # no build cache on releases (cache poisoning)
       # Lets GoReleaser commit the cask to the tap; GITHUB_TOKEN is limited to this repo.
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

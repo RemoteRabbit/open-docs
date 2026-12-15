@@ -23,10 +23,10 @@ func renderDiagnostics(
 			return string(p.Severity)
 		}),
 		col("Summary", cfg.Summary, func(p model.Diagnostic) string {
-			return string(p.Summary)
+			return oneLine(p.Summary)
 		}),
 		col("Detail", cfg.Detail, func(p model.Diagnostic) string {
-			return string(p.Detail)
+			return oneLine(p.Detail)
 		}),
 		col("Subject", cfg.Subject, func(p model.Diagnostic) string {
 			return posPtr(p.Subject, pos)
